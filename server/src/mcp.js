@@ -6,6 +6,7 @@ import { trainingStore } from './db.js';
 import { reminder } from './api.js';
 import { HEALTH_INSTRUCTIONS, registerHealthTools } from './health/tools.js';
 
+const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 const widgetHtml = readFileSync(new URL('../dist/widget.html', import.meta.url), 'utf8');
 // Hosts cache by URI, so the URI changes whenever the widget does
 const WIDGET_URI = `ui://fitcoach/workout-${createHash('sha256').update(widgetHtml).digest('hex').slice(0, 8)}.html`;
@@ -49,7 +50,7 @@ export function createMcpServer(db, userId, onSessionChange, publicUrl, health) 
   const store = trainingStore(db, userId, onSessionChange);
   const watch = health?.reader(userId); // null unless this person connected a watch
   const server = new McpServer({
-    name: 'fitcoach', title: 'Liftwright', version: '0.1.0',
+    name: 'fitcoach', title: 'Liftwright', version,
     icons: [{ src: new URL('/icon.png', publicUrl).href, mimeType: 'image/png', sizes: ['512x512'] }]
   }, {
     instructions: 'Liftwright stores the signed-in user\'s own workout plans, training log, body weight, height, reminders and coach notes. Weights are kilograms. '

@@ -1,0 +1,44 @@
+# A version tag (v1.2.3) publishes the server's image
+name: Publish image
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+    permissions:
+      contents: read
+
+  image:
+    needs: test
+    runs-on: ubuntu-latest
+    env:
+      IMAGE: ghcr.io/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tag matches the version in the code
+        run: |
+          version=$(jq -r .version server/package.json)
+          [ "$GITHUB_REF_NAME" = "v$version" ] && [ "$(jq -r .version package.json)" = "$version" ]
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Docker setup
+        run: env -u IMAGE server/test/docker.sh
+
+      - name: Build and publish
+        run: |
+          echo '${{ secrets.GITHUB_TOKEN }}' | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker buildx create --use
+          docker buildx build --push --platform linux/amd64,linux/arm64 \
+            --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.description=Liftwright server: sync, notifications and MCP for ChatGPT and Claude" \
+            --label "org.opencontainers.image.licenses=MIT" \
+            --label "org.opencontainers.image.version=$VERSION" \
+            -t "$IMAGE:$VERSION" -t "$IMAGE:${VERSION%.*}" -t "$IMAGE:${VERSION%%.*}" -t "$IMAGE:latest" .

@@ -119,6 +119,9 @@ Each page module in `src/pages/` exports a single function (e.g., `dashboardPage
 ### Running the server
 Settings come from the environment and are explained in `settings.conf.example`; defaults in the code suit a server without Docker behind a proxy on the same machine. `Dockerfile` sets the others, and `docker-entrypoint.sh` (the `coach` command in the container) works as the owner of the data folder. Everything that must survive an update is in the folder of `DB_FILE`. The app has no fixed server: the address is typed when signing in and kept per device (`server`, not synced or exported).
 
+### Releases
+The app and the server share one version, in both `package.json` files. After merging a new version, push the tag `v<version>`: `release.yml` tests, checks the tag against the version and publishes `ghcr.io/okanakdemirr/liftwright` for Intel/AMD and ARM. Once the image is there, create the GitHub release and attach `compose.yaml` and `settings.conf.example`; the README downloads both from the latest release. `compose.yaml` follows the major version.
+
 ### Weight suggestions
 `nextWeight` in `server/src/progression.js` is the only place with the rule; the app (`suggestWeight` in `analytics.js`) and the server (`nextWeights` in `db.js`) both use it. More weight is suggested when every planned set reached the top of the rep range at the same weight, for legs, fixed reps and big jumps only after two workouts in a row. Plans with "light" or "hafif" in their name are left out. It is only a line of text: nothing changes a weight by itself, and the watch keeps showing the last one.
 

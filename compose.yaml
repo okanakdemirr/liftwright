@@ -1,7 +1,7 @@
-# docker compose up -d --build
+# docker compose up -d
 services:
   coach:
-    build: .
+    image: ${IMAGE:-ghcr.io/okanakdemirr/liftwright:1}
     env_file: settings.conf
     environment: # fixed inside the container; to use another port, set HOST_PORT when starting
       HOST: 0.0.0.0

@@ -1,5 +1,6 @@
 # The server only; the phone app is a static site. Build from the repository root: the server shares the app's icon.
-FROM node:24-slim AS build
+# No package here has compiled parts, so one build serves every kind of processor
+FROM --platform=$BUILDPLATFORM node:24-slim AS build
 WORKDIR /app/server
 COPY server/package.json server/package-lock.json ./
 RUN npm ci --no-audit --no-fund
