@@ -16,7 +16,7 @@ Train with the app on your phone, from a chat, or from your watch. Everything en
 The app also works on its own: offline, without a server, with your data on your device.
 
 <p>
-  <img src="docs/images/chat.png" width="70%" alt="The workout card inside a ChatGPT conversation">
+  <img src="docs/images/chat.png" width="70%" alt="Claude advises against more weight on the bench press today, based on the last sets, sleep, HRV and resting heart rate">
 </p>
 
 ## How it fits together
