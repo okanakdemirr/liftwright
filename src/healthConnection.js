@@ -1,4 +1,4 @@
-// Settings section for the optional watch connection and for linking the FitCoach app on the watch. The key and all health data stay on the server;
+// Settings section for the optional watch connection and for linking the Liftwright app on the watch. The key and all health data stay on the server;
 // this only shows the state and opens the server's one-time page.
 import { api, isSignedIn } from './sync.js';
 import { confirmDialog, escapeHtml, formatClock, formatShortDate, plural, promptDialog, showModal, showToast, toDateStr } from './utils.js';
@@ -8,10 +8,10 @@ const WARN_DAYS = 14;
 
 const PROBLEMS = {
   rejected: 'Garmin no longer accepts the key. Enter a new one.',
-  limited: 'Garmin is busy. FitCoach tries again later.',
-  unavailable: 'Garmin can\'t be reached. FitCoach tries again later.',
-  partial: 'Some data couldn\'t be read. FitCoach tries again later.',
-  failed: 'The last sync failed. FitCoach tries again later.'
+  limited: 'Garmin is busy. Liftwright tries again later.',
+  unavailable: 'Garmin can\'t be reached. Liftwright tries again later.',
+  partial: 'Some data couldn\'t be read. Liftwright tries again later.',
+  failed: 'The last sync failed. Liftwright tries again later.'
 };
 
 const when = (iso) => {
@@ -53,7 +53,7 @@ export async function renderHealthConnection(section) {
         <button class="settings-item clickable" id="watch-app">
           <div class="settings-item-text">
             <div class="settings-item-label">Watch app</div>
-            <div class="settings-item-desc">${app.linked ? 'Linked. It can only read your plans' : 'Start your plans from the FitCoach app on your watch'}</div>
+            <div class="settings-item-desc">${app.linked ? 'Linked. It can only read your plans' : 'Start your plans from the Liftwright app on your watch'}</div>
           </div>
           ${CHEVRON}
         </button>
@@ -65,7 +65,7 @@ export async function renderHealthConnection(section) {
 }
 
 async function linkWatchApp(section) {
-  const code = await promptDialog({ title: 'Link watch app', label: 'Open FitCoach on your watch and enter the code it shows', placeholder: '123 456', confirmText: 'Link', inputMode: 'numeric', maxLength: 7 });
+  const code = await promptDialog({ title: 'Link watch app', label: 'Open Liftwright on your watch and enter the code it shows', placeholder: '123 456', confirmText: 'Link', inputMode: 'numeric', maxLength: 7 });
   if (!code) return;
   try {
     await api('/watch/link', { code });
@@ -102,8 +102,8 @@ async function showConnection(section, state) {
       <button class="modal-close" data-close aria-label="Close">&times;</button>
     </div>
     <p class="modal-text">${state.connected
-      ? `${escapeHtml(line(state))}. ${plural(state.days, 'day')} stored, encrypted, on your FitCoach server.`.replace('..', '.')
-      : 'You\'ll create a personal key in Garmin Connect and paste it on a FitCoach page, where you also choose what to share. FitCoach only reads. Everything else works the same without it.'}</p>
+      ? `${escapeHtml(line(state))}. ${plural(state.days, 'day')} stored, encrypted, on your Liftwright server.`.replace('..', '.')
+      : 'You\'ll create a personal key in Garmin Connect and paste it on a Liftwright page, where you also choose what to share. Liftwright only reads. Everything else works the same without it.'}</p>
     <div class="modal-actions stacked">
       <a class="btn ${state.connected ? 'btn-secondary' : 'btn-primary'} btn-block" id="watch-open" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${state.connected ? 'Change key or shared data' : 'Continue'}</a>
       ${state.connected ? `
@@ -140,7 +140,7 @@ async function showConnection(section, state) {
   el.querySelector('#watch-disconnect')?.addEventListener('click', async () => {
     const ok = await confirmDialog({
       title: 'Disconnect?',
-      message: 'FitCoach forgets the key and stops reading. Assistants can no longer see your health data. The history stays for when you reconnect. Also delete the key in Garmin Connect.',
+      message: 'Liftwright forgets the key and stops reading. Assistants can no longer see your health data. The history stays for when you reconnect. Also delete the key in Garmin Connect.',
       confirmText: 'Disconnect'
     });
     if (ok) send('/health/disconnect', { delete_data: false }, 'Disconnected');

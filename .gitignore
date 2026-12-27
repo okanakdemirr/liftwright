@@ -5,3 +5,4 @@ dist
 /data
 settings.conf
 .claude/worktrees
+/watch/local

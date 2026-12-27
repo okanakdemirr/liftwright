@@ -1,5 +1,5 @@
 [Unit]
-Description=FitCoach server (MCP + OAuth)
+Description=Liftwright server (MCP + OAuth)
 After=network-online.target
 
 [Service]

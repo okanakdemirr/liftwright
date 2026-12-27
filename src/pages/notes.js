@@ -20,7 +20,7 @@ function render(container) {
       <h1 class="page-title">Coach notes</h1>
     </header>
     <p class="modal-text">${isSignedIn()
-      ? 'ChatGPT and Claude read these when FitCoach is connected, so you don\'t have to repeat them in every chat.'
+      ? 'ChatGPT and Claude read these when Liftwright is connected, so you don\'t have to repeat them in every chat.'
       : 'Sign in under Settings to share these with ChatGPT and Claude.'}</p>
     ${notes.length ? `
       <div class="settings-group">

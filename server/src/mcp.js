@@ -49,10 +49,10 @@ export function createMcpServer(db, userId, onSessionChange, publicUrl, health) 
   const store = trainingStore(db, userId, onSessionChange);
   const watch = health?.reader(userId); // null unless this person connected a watch
   const server = new McpServer({
-    name: 'fitcoach', title: 'FitCoach', version: '0.1.0',
+    name: 'fitcoach', title: 'Liftwright', version: '0.1.0',
     icons: [{ src: new URL('/icon.png', publicUrl).href, mimeType: 'image/png', sizes: ['512x512'] }]
   }, {
-    instructions: 'FitCoach stores the signed-in user\'s own workout plans, training log, body weight, height, reminders and coach notes. Weights are kilograms. '
+    instructions: 'Liftwright stores the signed-in user\'s own workout plans, training log, body weight, height, reminders and coach notes. Weights are kilograms. '
       + 'Before giving training advice or changing a plan, call get_coach_notes: it holds the user\'s injuries, limits, goals and preferences. '
       + 'When the user mentions their own current body weight or height, record it with log_body. '
       + 'Use show_workout to display a workout; its card lets the user start, enter weights and time rests without chatting. '
@@ -296,7 +296,7 @@ export function createMcpServer(db, userId, onSessionChange, publicUrl, health) 
     if (known.size + list.filter((r) => !r.id).length > 100) return fail('At most 100 reminders are allowed.');
     for (const { id = randomUUID(), ...data } of list) store.saveRecord(`reminder:${id}`, data);
     const devices = db.prepare('SELECT count(*) n FROM push_subs WHERE user_id = ?').get(userId).n;
-    return ok(`Saved ${list.length} reminder(s).${devices ? '' : ' No device receives notifications yet: the user must turn them on in the FitCoach app under Settings.'}`, { reminders: reminders() });
+    return ok(`Saved ${list.length} reminder(s).${devices ? '' : ' No device receives notifications yet: the user must turn them on in the Liftwright app under Settings.'}`, { reminders: reminders() });
   });
 
   server.registerTool('delete_reminders', {

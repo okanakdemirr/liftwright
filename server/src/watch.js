@@ -1,4 +1,4 @@
-// What the FitCoach app on a watch uses: it is linked with a short code and can then only read the plans.
+// What the Liftwright app on a watch uses: it is linked with a short code and can then only read the plans.
 import express from 'express';
 import { randomInt } from 'node:crypto';
 import { rateLimit } from 'express-rate-limit';

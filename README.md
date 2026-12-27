@@ -1,8 +1,8 @@
-# FitCoach
+# Liftwright
 
 An open-source, self-hosted strength coach for ChatGPT and Claude that knows your training and your recovery.
 
-**[Try the demo](https://okanakdemirr.github.io/fitness-coach/?demo)** with 13 weeks of sample data. There is nothing to install and no account to create.
+**[Try the demo](https://okanakdemirr.github.io/liftwright/?demo)** with 13 weeks of sample data. There is nothing to install and no account to create.
 
 <p>
   <img src="docs/images/home.png" width="24%" alt="Home: today's plan and the week">
@@ -55,7 +55,7 @@ With the server:
 - **ChatGPT and Claude** can start workouts, log sets, edit and schedule plans, and read your history
 - **Garmin watch (optional):** sleep, heart rate, HRV and recovery, and workouts recorded on the watch
 
-To use the app without a server, [open it](https://okanakdemirr.github.io/fitness-coach/). On iPhone, open it in Safari and choose Share > Add to Home Screen.
+To use the app without a server, [open it](https://okanakdemirr.github.io/liftwright/). On iPhone, open it in Safari and choose Share > Add to Home Screen.
 
 ## Development
 
@@ -74,20 +74,22 @@ Pull requests run the tests. Pushing to `main` runs them again and, when they pa
 You need [Docker](https://docs.docker.com/get-docker/) and an HTTPS address that ChatGPT, Claude and your phone can reach.
 
 ```bash
-git clone https://github.com/okanakdemirr/fitness-coach.git
-cd fitness-coach
+git clone https://github.com/okanakdemirr/liftwright.git
+cd liftwright
 mkdir data
 cp settings.conf.example settings.conf          # then set PUBLIC_URL and TIMEZONE in it
-docker compose up -d --build
+docker compose up -d --build --wait
 docker compose exec coach coach add-user <username>    # prints the password once
 ```
 
-The server listens on `127.0.0.1:8095`, so point your HTTPS proxy or tunnel there. With [Tailscale](https://tailscale.com/kb/1223/funnel), `tailscale funnel --bg 8095` does it and prints the address for `PUBLIC_URL`. After changing a setting, run `docker compose up -d` again. Every setting is explained in [`settings.conf.example`](settings.conf.example).
+If the server does not start, `docker compose logs` says why; an empty `PUBLIC_URL` is the usual reason.
 
-- **App:** open [the app](https://okanakdemirr.github.io/fitness-coach/), then sign in under Settings with your server's address.
+The server listens on `127.0.0.1:8095`, so point your HTTPS proxy or tunnel there. With [Tailscale](https://tailscale.com/kb/1223/funnel), `tailscale funnel --bg 8095` does it and prints the address for `PUBLIC_URL`. After changing a setting, run `docker compose up -d --wait` again. Every setting is explained in [`settings.conf.example`](settings.conf.example).
+
+- **App:** open [the app](https://okanakdemirr.github.io/liftwright/), then sign in under Settings with your server's address.
 - **ChatGPT or Claude:** add `https://your-server.example/mcp` as a custom connector and sign in.
 - **New password:** `docker compose exec coach coach reset-link` prints a link that works once, for 15 minutes.
-- **Update:** `git pull && docker compose up -d --build`. Everything worth keeping is in `data/`: the database, the keys and 30 daily backups. Keep a copy of that folder somewhere else too.
+- **Update:** `git pull && docker compose up -d --build --wait`. Everything worth keeping is in `data/`: the database, the keys and 30 daily backups. Keep a copy of that folder somewhere else too.
 
 <details>
 <summary>Without Docker</summary>
@@ -106,7 +108,7 @@ node --env-file=../settings.conf src/index.js
 
 </details>
 
-To connect a Garmin watch, sign in to the app and open Settings > Watch. You need a personal API key from Garmin Connect. It is meant for your own data only, so everyone should run their own server. FitCoach only reads from Garmin. The optional watch app in `watch/` opens your plans in the watch's own strength activity; build it with the Connect IQ SDK and link it in the same settings. The watch face in `watchface/` shows your next workout and weekly goal next to the time, heart rate, steps and calories. Health data is encrypted with keys in `data/health-keys`, which are not part of the database: copying the database alone does not copy readable health data.
+To connect a Garmin watch, sign in to the app and open Settings > Watch. You need a personal API key from Garmin Connect. It is meant for your own data only, so everyone should run their own server. Liftwright only reads from Garmin. The optional watch app in `watch/` opens your plans in the watch's own strength activity; put your server's address in it (see `watch/Address.mc.example`), build it with the Connect IQ SDK and link it in the same settings. The watch face in `watchface/` shows your next workout and weekly goal next to the time, heart rate, steps and calories. Health data is encrypted with keys in `data/health-keys`, which are not part of the database: copying the database alone does not copy readable health data.
 
 `server/deploy.sh` and `server/reset-password.sh` are the scripts for my own machine; `server/fitcoach.service` is an example systemd unit.
 

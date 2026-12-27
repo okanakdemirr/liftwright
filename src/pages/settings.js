@@ -141,7 +141,7 @@ export function settingsPage(container) {
       <div class="app-footer-logo" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6.5 6.5h11M6.5 17.5h11M6 12h12"/><rect x="2" y="6" width="4" height="12" rx="1.5"/><rect x="18" y="6" width="4" height="12" rx="1.5"/></svg>
       </div>
-      <p>FitCoach${APP_VERSION ? ` v${escapeHtml(APP_VERSION)}` : ''}</p>
+      <p>Liftwright${APP_VERSION ? ` v${escapeHtml(APP_VERSION)}` : ''}</p>
     </div>
 
     <input type="file" id="import-file-input" accept=".json,application/json" class="hidden">
@@ -200,7 +200,7 @@ export function settingsPage(container) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `fitcoach-backup-${todayStr()}.json`;
+    a.download = `liftwright-backup-${todayStr()}.json`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -326,7 +326,7 @@ function renderAccount(container) {
   // On iPhone, notifications only exist for apps added to the Home Screen
   const pushHint = pushSupported()
     ? 'Rest ends and reminders, even with the phone locked'
-    : 'Add FitCoach to your Home Screen to use notifications';
+    : 'Add Liftwright to your Home Screen to use notifications';
   const daily = store.getWorkoutReminder();
   group.innerHTML = `
     <div class="settings-item">
@@ -465,7 +465,7 @@ function showSignIn(container) {
     } catch (err) {
       error.textContent = err.status === 401 ? 'Wrong username or password.'
         : err.status === 429 ? 'Too many attempts. Try again in 15 minutes.'
-        : err.status === 404 || err instanceof SyntaxError ? 'There is no FitCoach server at this address.'
+        : err.status === 404 || err instanceof SyntaxError ? 'There is no Liftwright server at this address.'
         : 'Couldn\'t reach the server. Check the address and your connection.';
       error.classList.remove('hidden');
       button.disabled = false;

@@ -3,9 +3,6 @@ import Toybox.Communications;
 import Toybox.Lang;
 import Toybox.PersistedContent;
 
-(:release, :background) const SERVER = "https://fitcoach.tail08d4b8.ts.net/watch";
-(:debug, :background) const SERVER = "http://localhost:5196/watch";
-
 typedef Answer as Method(code as Number, data as Dictionary or String or PersistedContent.Iterator or Null) as Void;
 
 (:background) module Server {

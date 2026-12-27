@@ -18,7 +18,7 @@ import { initFloatingTimer } from './floatingTimer.js';
 import { store } from './store.js';
 import { initDemo } from './demo.js';
 import { isDemo } from './storage.js';
-import { initSync, keepOldServer } from './sync.js';
+import { initSync } from './sync.js';
 import { refreshPush } from './push.js';
 import { showToast } from './utils.js';
 
@@ -46,7 +46,6 @@ route('/reminders', remindersPage);
 route('/notes', notesPage);
 
 // Start the router
-keepOldServer();
 startRouter();
 
 // Signal to the self-healing script that JS loaded and rendered successfully
@@ -110,7 +109,7 @@ function createBanner(html) {
   const banner = document.createElement('div');
   banner.className = 'install-banner';
   banner.setAttribute('role', 'dialog');
-  banner.setAttribute('aria-label', 'Install FitCoach');
+  banner.setAttribute('aria-label', 'Install Liftwright');
   banner.innerHTML = html;
   document.body.appendChild(banner);
   return banner;
@@ -129,7 +128,7 @@ function showInstallBanner() {
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
     </div>
     <div class="install-banner-text">
-      <div class="install-banner-title">Install FitCoach</div>
+      <div class="install-banner-title">Install Liftwright</div>
       <div class="install-banner-desc">Works offline, launches like an app</div>
     </div>
     <button class="btn btn-primary btn-sm" id="install-btn">Install</button>
@@ -157,7 +156,7 @@ function showIOSInstallBanner() {
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
     </div>
     <div class="install-banner-text">
-      <div class="install-banner-title">Install FitCoach</div>
+      <div class="install-banner-title">Install Liftwright</div>
       <div class="install-banner-desc">Tap Share, then <strong>Add to Home Screen</strong></div>
     </div>
     <button class="icon-btn" id="ios-dismiss" aria-label="Dismiss">&times;</button>

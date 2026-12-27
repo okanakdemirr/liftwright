@@ -1,5 +1,5 @@
 [Unit]
-Description=FitCoach nightly database backup
+Description=Liftwright nightly database backup
 
 [Timer]
 OnCalendar=*-*-* 03:15:00

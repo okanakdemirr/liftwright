@@ -37,7 +37,7 @@ const FIELDS = {
   vo2max: ['value']
 };
 const PROBLEMS = {
-  rejected: 'The watch account refused the key. The user has to enter a new key in FitCoach, under Settings.',
+  rejected: 'The watch account refused the key. The user has to enter a new key in Liftwright, under Settings.',
   limited: 'The watch account is getting too many requests right now. Try again in a few minutes.',
   unavailable: 'The watch account cannot be reached right now.'
 };
@@ -216,7 +216,7 @@ export function registerHealthTools(server, health, store, timezone) {
       }, { from: date, to: date, days, sections: ['hrv', 'heart', 'sleep', 'body_battery'] }));
     });
 
-  // The last 7 days against the 4 weeks before them. Workouts recorded only in FitCoach carry no load.
+  // The last 7 days against the 4 weeks before them. Workouts recorded only in Liftwright carry no load.
   function load(date) {
     const base = { signal: 'training_load_7_days', unit: 'load points' };
     if (!health.allows('activity')) return { ...base, value: null, usual: null, state: 'unknown', reason: 'not_permitted' };
@@ -237,7 +237,7 @@ export function registerHealthTools(server, health, store, timezone) {
   }
 
   tool('get_activity_metrics', 'Get activity metrics',
-    'Activities recorded on the watch, newest first: heart rate, minutes in heart rate zones, training load and effect, calories, and the FitCoach workout done at the same time. Pass activity_id for one activity with its heart rate over time and, for a strength workout, during each exercise. Sets and weights are in get_history.',
+    'Activities recorded on the watch, newest first: heart rate, minutes in heart rate zones, training load and effect, calories, and the Liftwright workout done at the same time. Pass activity_id for one activity with its heart rate over time and, for a strength workout, during each exercise. Sets and weights are in get_history.',
     { ...range, activity_id: z.string().regex(/^[\w-]{1,40}$/).optional() }, async ({ activity_id, to = today(), from = addDays(to, -29) }) => {
       if (!health.allows('activity')) return fail(`The user did not allow "${CATEGORIES.activity}".`);
       const sessions = store.history(400);
@@ -280,7 +280,7 @@ export function registerHealthTools(server, health, store, timezone) {
     });
 
   tool('add_watch_workout', 'Add watch workout',
-    'Copy a strength workout that was recorded only on the watch (can_be_added in get_activity_metrics) into the FitCoach training history, with its real sets, reps and weights. First call it with save false and show the user what would be added; save only after they agree. Never adds the same workout twice and changes nothing on the watch account. A set without reps was not counted by the watch: ask the user, do not guess, and pass the answer in told_by_user.',
+    'Copy a strength workout that was recorded only on the watch (can_be_added in get_activity_metrics) into the Liftwright training history, with its real sets, reps and weights. First call it with save false and show the user what would be added; save only after they agree. Never adds the same workout twice and changes nothing on the watch account. A set without reps was not counted by the watch: ask the user, do not guess, and pass the answer in told_by_user.',
     { activity_id: z.string().regex(/^[\w-]{1,40}$/), save: z.boolean().default(false),
       told_by_user: z.array(z.object({ exercise: z.string().min(1).max(200), set: z.number().int().min(1).max(30), reps: z.number().int().min(1).max(500).optional(), weight_kg: z.number().positive().max(1000).optional() })).max(100).default([])
         .describe('Only what the user says about sets the watch recorded incompletely or wrong') }, async ({ activity_id, save, told_by_user }) => {
@@ -340,7 +340,7 @@ export function registerHealthTools(server, health, store, timezone) {
     return {
       vo2max: { allowed: health.allows('activity'), first: estimates[0] ?? null, latest: estimates.at(-1) ?? null, note: SPARSE },
       same_effort: sameEffort(effortsOf(recent), sessions),
-      note: 'same_effort is the average heart rate in the second half of a timed set such as the walk after a workout. A lower one at the same speed and incline suggests better fitness; a changed number in plan_note, such as the speed or incline, starts a new group, but FitCoach does not know whether the user followed it. Heat, caffeine and tiredness also change it.'
+      note: 'same_effort is the average heart rate in the second half of a timed set such as the walk after a workout. A lower one at the same speed and incline suggests better fitness; a changed number in plan_note, such as the speed or incline, starts a new group, but Liftwright does not know whether the user followed it. Heat, caffeine and tiredness also change it.'
     };
   }
 
@@ -358,7 +358,7 @@ export function registerHealthTools(server, health, store, timezone) {
       return answer(rest);
     });
 
-  tool('get_health_data_freshness', 'Get health data freshness', 'When the watch last synced, when FitCoach last read it, the newest day of every metric, what the user allowed, and when the key expires.', {}, () => {
+  tool('get_health_data_freshness', 'Get health data freshness', 'When the watch last synced, when Liftwright last read it, the newest day of every metric, what the user allowed, and when the key expires.', {}, () => {
     const days = health.days(addDays(today(), -400), today());
     const list = [...days].reverse();
     return answer({

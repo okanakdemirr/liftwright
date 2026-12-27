@@ -1,0 +1,5 @@
+// Copy this file to watch/local/Address.mc and put your server's address in. Git ignores that folder.
+import Toybox.Lang;
+
+(:release, :background) const SERVER = "https://your-server.example/watch";
+(:debug, :background) const SERVER = "http://localhost:5196/watch";

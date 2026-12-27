@@ -116,7 +116,7 @@ export function createGarmin({ baseUrl = BASE, retryDelays = [2000, 8000] } = {}
         const summary = list(list(activity).find((a) => String(a.activityId) === id)?.summarizedExerciseSets);
         let read = { sets: [], heart: [], plan: null };
         try { if (file) read = readActivity(await file.arrayBuffer()); } catch { throw new SourceError('unavailable', 'unreadable activity file'); }
-        // Garmin does not list a workout that came from the FitCoach app on the watch, but the file contains it
+        // Garmin does not list a workout that came from the Liftwright app on the watch, but the file contains it
         const sent = plan ? null : read.plan;
         const named = (s) => s?.name && !s.warm_up ? { name: s.name, also: [], note: s.note } : null;
         return {

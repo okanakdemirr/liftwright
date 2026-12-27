@@ -109,7 +109,7 @@ const fake = createServer(async (req, res) => {
   res.writeHead(404).end();
 });
 
-// ---------- FitCoach ----------
+// ---------- Liftwright ----------
 let dir, db, http, base, health, importWorkouts, logs = [], pushed = [];
 const users = {};
 const listen = async (server) => { server.listen(0, '127.0.0.1'); await new Promise((r) => server.once('listening', r)); return `http://127.0.0.1:${server.address().port}`; };
@@ -350,7 +350,7 @@ test('people stay separate, and another account never mixes with the old one', a
   assert.equal(health.state(users.ana).days, 10);
 });
 
-test('activities: zones, the heart rate during it, and the FitCoach workout at the same time', async () => {
+test('activities: zones, the heart rate during it, and the Liftwright workout at the same time', async () => {
   await connect();
   trainingStore(db, users.ana).sync({ since: 0, workouts: [], sessions: [{ id: 's1', name: 'Full Body', date: TODAY, started_at: new Date(at(TODAY, '10:05')).toISOString(), ended_at: new Date(at(TODAY, '10:55')).toISOString(), exercises: [] }] });
   const { call } = await assistant();
@@ -428,14 +428,14 @@ test('a workout recorded only on the watch is added once, with the sets as they 
     { name: 'Pull up', sets: 1, logged: [{ set: 1, reps: 8 }] },
     { name: 'Leg Press', sets: 2, logged: [] }
   ]);
-  assert.deepEqual([shown.not_in_plan, shown.skipped, shown.sets_without_reps, shown.plan_differences], [['Pull up'], ['Leg Press'], 1, ['Incline Dumbbell Press: 2 sets on the watch, 3 in FitCoach']]);
+  assert.deepEqual([shown.not_in_plan, shown.skipped, shown.sets_without_reps, shown.plan_differences], [['Pull up'], ['Leg Press'], 1, ['Incline Dumbbell Press: 2 sets on the watch, 3 in Liftwright']]);
 
   // The user knows what the watch missed
   const told = await call('add_watch_workout', { activity_id: '987', told_by_user: [{ exercise: 'incline dumbbell press', set: 2, reps: 9, weight_kg: 20 }] });
   assert.deepEqual([told.exercises[1].logged[1], told.sets_without_reps], [{ set: 2, weight_kg: 20, reps: 9 }, 0]);
   assert.match((await call('add_watch_workout', { activity_id: '987', told_by_user: [{ exercise: 'Leg Press', set: 1, reps: 9 }] })).error, /has no set 1/);
 
-  // While the same workout is still open in FitCoach nothing is added
+  // While the same workout is still open in Liftwright nothing is added
   store.startSession(store.getWorkout('Full body'));
   db.prepare('UPDATE sessions SET started_at = ? WHERE user_id = ?').run(new Date(at(TODAY, '10:00')).toISOString(), id);
   assert.match((await call('add_watch_workout', { activity_id: '987', save: true })).error, /still in progress/);
@@ -445,7 +445,7 @@ test('a workout recorded only on the watch is added once, with the sets as they 
   const [saved] = store.history(5);
   assert.deepEqual([saved.date, saved.workout_id, store.history(5).length], [TODAY, store.getWorkout('Full body').id, 1]);
   assert.equal(/bpm|kcal/.test(JSON.stringify(saved)), false);
-  assert.match((await call('add_watch_workout', { activity_id: '987', save: true })).error, /Already in FitCoach/);
+  assert.match((await call('add_watch_workout', { activity_id: '987', save: true })).error, /Already in Liftwright/);
   assert.deepEqual((await api('/health/workouts')).workouts, []);
   assert.deepEqual((await api(`/health/during/${saved.id}`)).watch, { recorded: true, avg_bpm: 110, max_bpm: 150, kcal: 300, zone_minutes: [10, 15, 0, 0, 0] });
 
@@ -507,14 +507,14 @@ test('the same timed work is compared until its numbers in the plan change', () 
 });
 
 const importedFiles = () => garmin.requests.filter((r) => r.includes('download-service')).length;
-test('a workout started from the FitCoach app on the watch comes back under its own names', async () => {
+test('a workout started from the Liftwright app on the watch comes back under its own names', async () => {
   const id = users.ana;
   db.prepare('DELETE FROM sessions WHERE user_id = ?').run(id);
   const store = trainingStore(db, id);
   const e = (name, sets) => ({ name, type: 'reps', uses_weight: true, sets, reps_min: 8, reps_max: 10, rest_seconds: 60 });
-  store.saveWorkout({ name: 'From FitCoach', weekdays: [], exercises: [{ name: 'Isınma', type: 'timed', sets: 1, duration_seconds: 300 }, e('Rope Triceps Pushdown', 2), e('Özel hareket', 1), { name: 'Eğimli yürüyüş', type: 'timed', sets: 1, duration_seconds: 600 }] });
+  store.saveWorkout({ name: 'From Liftwright', weekdays: [], exercises: [{ name: 'Isınma', type: 'timed', sets: 1, duration_seconds: 300 }, e('Rope Triceps Pushdown', 2), e('Özel hareket', 1), { name: 'Eğimli yürüyüş', type: 'timed', sets: 1, duration_seconds: 600 }] });
   // The watch writes the workout it followed and the sets into one file; steps 0, 2, 5 and 7 are exercises
-  const plan = planFile(store.getWorkout('From FitCoach')), sets = fitFile([[null, 0, null, null, 300], [30, 2, 10, 20, 40], [30, 2, 9, 20, 40], [65534, 5, 12, null, 30], [32, 7, null, null, 600]]);
+  const plan = planFile(store.getWorkout('From Liftwright')), sets = fitFile([[null, 0, null, null, 300], [30, 2, 10, 20, 40], [30, 2, 9, 20, 40], [65534, 5, 12, null, 30], [32, 7, null, null, 600]]);
   const body = Buffer.concat([plan.subarray(14, -2), sets.subarray(14, -2)]), head = Buffer.from(plan.subarray(0, 14));
   head.writeUInt32LE(body.length, 4);
   garmin.file = Buffer.concat([head, body, Buffer.alloc(2)]);
@@ -522,26 +522,26 @@ test('a workout started from the FitCoach app on the watch comes back under its 
     await connect();
     const { call } = await assistant();
     const shown = await call('add_watch_workout', { activity_id: '987' });
-    assert.deepEqual([shown.fitcoach_plan, shown.not_in_plan, shown.skipped, shown.plan_differences], ['From FitCoach', [], [], []]);
+    assert.deepEqual([shown.fitcoach_plan, shown.not_in_plan, shown.skipped, shown.plan_differences], ['From Liftwright', [], [], []]);
     assert.deepEqual(shown.exercises.map((x) => [x.name, x.logged]), [
       ['Isınma', [{ set: 1, duration_seconds: 300 }]], ['Rope Triceps Pushdown', [{ set: 1, weight_kg: 20, reps: 10 }, { set: 2, weight_kg: 20, reps: 9 }]],
       ['Özel hareket', [{ set: 1, reps: 12 }]], ['Eğimli yürüyüş', [{ set: 1, duration_seconds: 600 }]]
     ]);
 
-    // It follows a FitCoach plan, so the next round adds it and tells the phone, once
+    // It follows a Liftwright plan, so the next round adds it and tells the phone, once
     pushed = [];
     db.prepare("INSERT INTO push_subs (endpoint, user_id, p256dh, auth, lang) VALUES ('https://web.push.apple.com/x', ?, 'a', 'b', 'tr')").run(id);
-    store.startSession(store.getWorkout('From FitCoach'));
+    store.startSession(store.getWorkout('From Liftwright'));
     db.prepare('UPDATE sessions SET started_at = ? WHERE user_id = ?').run(new Date(at(TODAY, '10:30')).toISOString(), id);
     await health.poll(importWorkouts);
-    assert.equal(pushed.length, 0); // the same workout is still open in FitCoach
+    assert.equal(pushed.length, 0); // the same workout is still open in Liftwright
     db.prepare('DELETE FROM sessions WHERE user_id = ?').run(id);
     await health.poll(importWorkouts);
     await health.poll(importWorkouts);
-    assert.deepEqual(store.history(5).map((s) => [s.id, s.name]), [['watch-987', 'From FitCoach']]);
+    assert.deepEqual(store.history(5).map((s) => [s.id, s.name]), [['watch-987', 'From Liftwright']]);
     // The end of the timed sets is kept, to follow the heart rate of the walk
     assert.deepEqual(store.timedSets(TODAY, TODAY).map((t) => [t.exercise, t.seconds, t.at]), [['Isınma', 300, (631065600 + 1100000000 + 300) * 1000], ['Eğimli yürüyüş', 600, (631065600 + 1100000000 + 600) * 1000]]);
-    assert.deepEqual(pushed.map((p) => [p.title, p.body]), [['⌚ From FitCoach geçmişe eklendi', 'Saatinden 5 set geldi.']]);
+    assert.deepEqual(pushed.map((p) => [p.title, p.body]), [['⌚ From Liftwright geçmişe eklendi', 'Saatinden 5 set geldi.']]);
 
     // Deleted by the user: it does not come back by itself
     store.sync({ since: 1e9, workouts: [], sessions: [{ id: 'watch-987', deleted: true }] });
@@ -550,7 +550,7 @@ test('a workout started from the FitCoach app on the watch comes back under its 
 
     // Not one of the plans: it waits for the user, and its file is read only once
     db.prepare('DELETE FROM sessions WHERE user_id = ?').run(id);
-    store.deleteWorkout('From FitCoach');
+    store.deleteWorkout('From Liftwright');
     garmin.requests = [];
     await health.poll(importWorkouts);
     await health.poll(importWorkouts);

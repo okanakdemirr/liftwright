@@ -347,7 +347,7 @@ export const store = {
       this.set('settings', { ...this.getSettings(), ...clean });
     }
     if (Object.keys(summary).length === 0) {
-      throw new Error('No FitCoach data found in file');
+      throw new Error('No Liftwright data found in file');
     }
     return summary;
   },

@@ -1,4 +1,4 @@
-// Brings strength workouts that were only recorded on the watch into the training log: those that follow a FitCoach
+// Brings strength workouts that were only recorded on the watch into the training log: those that follow a Liftwright
 // plan by themselves (createAutoImport), others when the user asks.
 // Sets, reps and weights are training data and stay; heart rate and calories are never copied into a workout.
 
@@ -10,7 +10,7 @@ const sessionId = (a) => `watch-${a.id}`;
 const leftover = (set, plan) => plan && !set.exercise.name && !set.reps && !set.weight_kg && !(set.seconds >= 30);
 const failure = (message, more) => Object.assign(new Error(message), { status: 409, readable: true, ...more });
 
-// The FitCoach workout that ran at the same time
+// The Liftwright workout that ran at the same time
 export function workoutFor(a, sessions) {
   const from = Date.parse(a.started_at), to = from + a.elapsed_s * 1000;
   return sessions.map((s) => {
@@ -30,7 +30,7 @@ function match(exercise, list) {
 
 const LAG = 15000; // the heart answers a set a little late, so its peak may come just after it
 
-// Heart rate during the sets of each exercise, under the names of the FitCoach workout when there is one.
+// Heart rate during the sets of each exercise, under the names of the Liftwright workout when there is one.
 // Read when asked and not stored. Empty when the watch did not measure it or the user did not allow it.
 export async function heartByExercise(watch, a, session, date) {
   if (!a.has_sets || !watch.allows('activity') || !watch.allows('heart')) return [];
@@ -56,7 +56,7 @@ export async function heartByExercise(watch, a, session, date) {
 export function createImporter(watch, store) {
   const { localDate } = store;
 
-  // Newest first; not logged in FitCoach yet
+  // Newest first; not logged in Liftwright yet
   function open(days = 14) {
     if (!watch.allows('activity')) return [];
     const sessions = store.history(200);
@@ -71,9 +71,9 @@ export function createImporter(watch, store) {
     const a = watch.activity(id);
     if (!a) throw failure('No activity with that id.');
     const same = workoutFor(a, store.history(400));
-    if (same) throw failure(`Already in FitCoach as "${same.name}" on ${same.date}. Nothing was added.`);
+    if (same) throw failure(`Already in Liftwright as "${same.name}" on ${same.date}. Nothing was added.`);
     const active = store.activeSession();
-    if (active && Date.parse(active.started_at) < Date.parse(a.started_at) + a.elapsed_s * 1000) throw failure(`"${active.name}" is still in progress in FitCoach. Finish it first.`, { later: true });
+    if (active && Date.parse(active.started_at) < Date.parse(a.started_at) + a.elapsed_s * 1000) throw failure(`"${active.name}" is still in progress in Liftwright. Finish it first.`, { later: true });
     const recorded = await watch.workout(id, localDate(a.started_at));
     recorded.sets = recorded.sets.filter((s) => !leftover(s, recorded.plan));
     if (!recorded.sets.length) throw failure('The watch recorded no sets in this activity.');
@@ -117,7 +117,7 @@ export function createImporter(watch, store) {
     const skipped = plan?.exercises.filter((p) => !exercises.some((e) => e.name === p.name)) ?? [];
     const differences = !plan || !recorded.plan ? [] : recorded.plan.exercises.flatMap((p) => {
       const planned = match(p.exercise, plan.exercises);
-      return !planned ? [`${p.exercise.name}: only in the plan on the watch`] : planned.sets !== p.sets ? [`${planned.name}: ${p.sets} sets on the watch, ${planned.sets} in FitCoach`] : [];
+      return !planned ? [`${p.exercise.name}: only in the plan on the watch`] : planned.sets !== p.sets ? [`${planned.name}: ${p.sets} sets on the watch, ${planned.sets} in Liftwright`] : [];
     });
     return {
       times,
@@ -150,7 +150,7 @@ export function createImporter(watch, store) {
     return a ? heartByExercise(watch, a, s, localDate(a.started_at)) : [];
   }
 
-  // What the watch measured during one FitCoach workout; read when asked, not stored with it
+  // What the watch measured during one Liftwright workout; read when asked, not stored with it
   async function during(id) {
     const s = store.history(400).find((x) => x.id === id);
     if (!s) return null;
@@ -169,7 +169,7 @@ export function createImporter(watch, store) {
   return { open, read, add, during, exercises };
 }
 
-// Adds what was done after a FitCoach plan without asking, and tells the phone. Never twice, and not again
+// Adds what was done after a Liftwright plan without asking, and tells the phone. Never twice, and not again
 // after the user deleted it. The rest stays in the app's "Only on your watch" list.
 export function createAutoImport(db, health, notifier) {
   const settled = new Set(); // read before and nothing to add, so the file is not fetched every few minutes

@@ -4,7 +4,7 @@ import Toybox.Lang;
 import Toybox.PersistedContent;
 import Toybox.System;
 
-// Passes the next workouts and the weekly goal on to the FitCoach watch face (watchface/)
+// Passes the next workouts and the weekly goal on to the Liftwright watch face (watchface/)
 (:background) module Face {
     function publish(code as Number, data as Dictionary or String or PersistedContent.Iterator or Null) as Void {
         var text = code == 200 && data instanceof Dictionary ? data["face"] : code == 401 ? "" : null; // 401: unlinked

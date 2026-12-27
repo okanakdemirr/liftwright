@@ -5,8 +5,8 @@ import Toybox.System;
 import Toybox.Time;
 import Toybox.WatchUi;
 
-// Lists your FitCoach plans and opens the chosen one in the watch's own strength activity.
-(:background) class FitCoachApp extends Application.AppBase {
+// Lists your Liftwright plans and opens the chosen one in the watch's own strength activity.
+(:background) class LiftwrightApp extends Application.AppBase {
     function initialize() { AppBase.initialize(); }
 
     function getInitialView() as [Views] or [Views, InputDelegates] {
