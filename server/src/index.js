@@ -38,5 +38,5 @@ if (DAILY_BACKUP === 'on') {
 }
 app.listen(Number(PORT), HOST, (err) => {
   if (err) throw err;
-  console.log(`fitcoach-server on ${HOST}:${PORT}, public at ${PUBLIC_URL}`);
+  console.log(`Liftwright server on ${HOST}:${PORT}, public at ${PUBLIC_URL}`);
 });

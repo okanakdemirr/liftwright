@@ -80,7 +80,7 @@ class FaceView extends WatchUi.WatchFace {
         dc.setColor(LIME, Graphics.COLOR_TRANSPARENT);
         dc.fillRoundedRectangle(62, 250, 266, 46, 14);
         if (_coach.plan == null) {
-            text(dc, 195, 273, _bold, _coach.goal > 0 ? "No plan ahead" : "Open FitCoach", Graphics.COLOR_BLACK, MID);
+            text(dc, 195, 273, _bold, _coach.goal > 0 ? "No plan ahead" : "Open Liftwright", Graphics.COLOR_BLACK, MID);
         } else {
             var room = 234 - dc.getTextWidthInPixels(_coach.day, _text) - 10;
             text(dc, 78, 273, _bold, fit(dc, _coach.plan as String, _bold, room), Graphics.COLOR_BLACK, LEFT);

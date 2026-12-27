@@ -44,7 +44,7 @@ export function createApp(db, publicUrl, { appOrigins = [], trustProxy = 'loopba
   // Some clients look for the metadata at the root instead of the /mcp-specific path
   app.get('/.well-known/oauth-protected-resource', (_req, res) => res.redirect(307, '/.well-known/oauth-protected-resource/mcp'));
   app.use(mcpAuthRouter({
-    provider: auth.provider, issuerUrl, resourceServerUrl: resourceUrl, scopesSupported: [SCOPE], resourceName: 'FitCoach',
+    provider: auth.provider, issuerUrl, resourceServerUrl: resourceUrl, scopesSupported: [SCOPE], resourceName: 'Liftwright',
     clientRegistrationOptions: { clientSecretExpirySeconds: 0 }
   }));
 

@@ -1,4 +1,4 @@
-// JSON API for the FitCoach app: device sync and push subscriptions.
+// JSON API for the Liftwright app: device sync and push subscriptions.
 import express from 'express';
 import { z } from 'zod';
 import { createLinkToken, trainingStore } from './db.js';

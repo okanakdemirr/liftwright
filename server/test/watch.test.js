@@ -1,4 +1,4 @@
-// The FitCoach app on a watch: linking, plans, and reading the workout back from the activity file
+// The Liftwright app on a watch: linking, plans, and reading the workout back from the activity file
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Opens a page in this computer's browser to set a new FitCoach password. The link works once, for 15 minutes.
+# Opens a page in this computer's browser to set a new Liftwright password. The link works once, for 15 minutes.
 # Usage: ./reset-password.sh [username]   (the name may be left out while there is only one user)
 set -euo pipefail
 HOST="${FITCOACH_HOST:-okan-msi}"

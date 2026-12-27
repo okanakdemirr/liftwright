@@ -1,5 +1,5 @@
 [Unit]
-Description=Tailscale node for FitCoach (own hostname on port 443)
+Description=Tailscale node for Liftwright (own hostname on port 443)
 After=network-online.target
 
 [Service]

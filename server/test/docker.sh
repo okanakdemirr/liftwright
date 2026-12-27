@@ -19,13 +19,16 @@ cd "$dir"
 trap finish EXIT
 
 mkdir data
+# A forgotten address is reported at once, not only in the logs
+cp settings.conf.example settings.conf
+if docker compose up -d --build --wait; then echo "Started without PUBLIC_URL" >&2; exit 1; fi
+docker compose logs | grep -q 'Set PUBLIC_URL'
+docker compose down
 sed 's|^PUBLIC_URL=.*|PUBLIC_URL=https://coach.example|; s|^TIMEZONE=.*|TIMEZONE=Europe/Berlin|' settings.conf.example > settings.conf
-healthy() { for _ in $(seq 30); do curl -fsS "$url/health" 2>/dev/null && return; sleep 1; done; return 1; }
 login() { curl -fsS "$url/api/login" -H 'content-type: application/json' -H 'origin: https://okanakdemirr.github.io' -d "{\"username\":\"ana\",\"password\":\"$password\"}" -D "$dir/headers"; }
 push_key() { curl -fsS "$url/api/push/key" -H "authorization: Bearer $token"; }
 
-docker compose up -d --build
-healthy
+docker compose up -d --build --wait
 password=$(docker compose exec -T coach coach add-user ana | sed -n 's/^password: //p')
 token=$(login | sed 's/.*"token":"\([^"]*\)".*/\1/')
 grep -qi '^access-control-allow-origin: https://okanakdemirr.github.io' "$dir/headers"
@@ -44,8 +47,7 @@ login > /dev/null
 
 # An update replaces the container; the account, the sign-in and the notification key stay
 docker compose down
-docker compose up -d --build
-healthy
+docker compose up -d --build --wait
 [ "$(push_key)" = "$key" ]
 ls data data/backups
 ls data/backups | grep -q '^fitcoach-.*\.db$'

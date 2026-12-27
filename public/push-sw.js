@@ -1,4 +1,4 @@
-// Loaded into the generated service worker (see vite.config.js): shows notifications sent by the FitCoach server.
+// Loaded into the generated service worker (see vite.config.js): shows notifications sent by the Liftwright server.
 self.addEventListener('push', (event) => {
   let data = {};
   try { data = event.data.json(); } catch { /* keep the defaults */ }
@@ -6,7 +6,7 @@ self.addEventListener('push', (event) => {
     const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     // iOS requires a notification for every push; with the app open its own timer already beeps
     const open = windows.some((c) => c.visibilityState === 'visible');
-    await self.registration.showNotification(data.title || 'FitCoach', {
+    await self.registration.showNotification(data.title || 'Liftwright', {
       body: data.body || '',
       tag: data.tag,
       renotify: Boolean(data.tag),

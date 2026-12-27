@@ -1,4 +1,4 @@
-// Keeps everything the app stores (except this device's account and timers) in step with the FitCoach server.
+// Keeps everything the app stores (except this device's account and timers) in step with the Liftwright server.
 // localStorage stays the source the app reads; it works offline and catches up later.
 // Changes are found by comparing each record with a hash of what the server last had,
 // so no other code has to report its edits.
@@ -11,8 +11,6 @@ import {
 } from './syncFormat.js';
 
 const BUILT_IN = import.meta.env?.VITE_API_URL || '';
-// Devices signed in before the app asked for an address used this server. Goes away with the move to the new web address.
-const BEFORE_ADDRESSES = BUILT_IN || 'https://fitcoach.tail08d4b8.ts.net';
 const SYNCED_KEYS = new Set(['workouts', 'templates', 'activeWorkout', 'restEndsAt', 'bodyStats', 'customExercises', 'reminders', 'workoutReminder', 'coachNotes', 'settings', 'height']);
 const POLL_ACTIVE = 8000;
 const POLL_IDLE = 60000;
@@ -24,7 +22,7 @@ let applying = false;
 let status = 'idle'; // idle | syncing | offline
 
 export const account = () => store.get('account', null);
-export const isSignedIn = () => Boolean(account()?.token);
+export const isSignedIn = () => Boolean(account()?.token && serverUrl());
 export const syncStatus = () => status;
 export const serverUrl = () => store.get('server', null) || BUILT_IN;
 
@@ -36,11 +34,6 @@ export function parseServer(text) {
   if (!URL.canParse(full)) return null;
   const { protocol, origin, hostname, username } = new URL(full);
   return !username && (protocol === 'https:' || (protocol === 'http:' && hostname === 'localhost')) ? origin : null;
-}
-
-// Runs before the first page is drawn, since pages already ask the server for things
-export function keepOldServer() {
-  if (!store.get('server', null) && (account() || store.get('sync', null))) store.set('server', BEFORE_ADDRESSES);
 }
 
 const KINDS = Object.keys(RECORD_KINDS).join();
@@ -81,7 +74,7 @@ export async function api(path, body, { keepalive = false, method = 'POST', serv
 
 export async function signIn(username, password, server = serverUrl()) {
   const { token, user } = await api('/login', { username, password }, { server });
-  if (!token || !user?.id) throw Object.assign(new Error('Not a FitCoach server'), { status: 404 });
+  if (!token || !user?.id) throw Object.assign(new Error('Not a Liftwright server'), { status: 404 });
   return { token, user, server };
 }
 

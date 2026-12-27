@@ -1,4 +1,4 @@
-// A FitCoach plan as a workout file for the watch: every set with its rest, reps and the weight used last time.
+// A Liftwright plan as a workout file for the watch: every set with its rest, reps and the weight used last time.
 import { randomBytes } from 'node:crypto';
 import { idsOf } from './exercises.js';
 import { workoutFile } from './workoutFile.js';

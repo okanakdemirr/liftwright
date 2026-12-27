@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'));
 
 export default defineConfig({
-  base: '/fitness-coach/',
+  base: '/liftwright/',
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version)
   },
@@ -14,15 +14,15 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'favicon-32x32.png', 'apple-touch-icon.png'],
       manifest: {
-        name: 'FitCoach - Workout Tracker',
-        short_name: 'FitCoach',
+        name: 'Liftwright - Workout Tracker',
+        short_name: 'Liftwright',
         description: 'Your personal fitness coach with timers, workout logging, and progress tracking',
         theme_color: '#101211',
         background_color: '#101211',
         display: 'standalone',
         orientation: 'portrait',
-        start_url: '/fitness-coach/',
-        scope: '/fitness-coach/',
+        start_url: '/liftwright/',
+        scope: '/liftwright/',
         icons: [
           {
             src: 'pwa-192x192.png',
@@ -58,7 +58,7 @@ export default defineConfig({
         cleanupOutdatedCaches: true,
         skipWaiting: true,
         clientsClaim: true,
-        navigateFallback: '/fitness-coach/index.html',
+        navigateFallback: '/liftwright/index.html',
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,

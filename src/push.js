@@ -1,4 +1,4 @@
-// Turns notifications from the FitCoach server on and off for this device
+// Turns notifications from the Liftwright server on and off for this device
 import { api, isSignedIn } from './sync.js';
 import { store } from './store.js';
 

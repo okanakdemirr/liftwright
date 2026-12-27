@@ -374,16 +374,13 @@ test('each device talks to the server it signed in to', async () => {
     ['http://fit.example.com', null], ['http://localhost.evil.example', null], ['https://me:secret@fit.example.com', null], ['javascript:alert(1)', null], ['', null]
   ]) assert.equal(sync.parseServer(typed), origin, typed);
 
-  on('new visitor');
-  sync.keepOldServer();
-  assert.equal(sync.serverUrl(), '');
-
-  // Signed in before the app knew about addresses
-  on('old phone');
+  // Without an address there is nobody to talk to, whatever else is stored
+  on('no address');
   store.set('account', { token: 'secret', user: { id: 'x', username: 'ana' } });
-  sync.keepOldServer();
-  const old = sync.serverUrl();
-  assert.match(old, /^https:/);
+  assert.equal(sync.isSignedIn(), false);
+  const old = 'https://old.example';
+  store.set('server', old);
+  assert.equal(sync.isSignedIn(), true);
 
   const seen = [];
   const fetch = globalThis.fetch;

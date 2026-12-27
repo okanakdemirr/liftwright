@@ -1,4 +1,4 @@
-// Turns Garmin's answers into FitCoach's own field names. The only other file that knows Garmin is client.js.
+// Turns Garmin's answers into Liftwright's own field names. The only other file that knows Garmin is client.js.
 // Garmin sends zero or a negative number for "not measured"; those become missing values, never zeros.
 const measured = (v) => (Number.isFinite(v) && v > 0 ? v : null);
 const amount = (v) => (Number.isFinite(v) && v >= 0 ? v : null); // zero is a real answer: no steps, no minutes

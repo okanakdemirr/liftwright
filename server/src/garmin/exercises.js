@@ -49,7 +49,7 @@ export function plannedSets(steps) {
   });
 }
 
-// The two numbers a workout file uses for an exercise, by the names FitCoach and its users give it. An
+// The two numbers a workout file uses for an exercise, by the names Liftwright and its users give it. An
 // exercise that is not here is sent under its own name only.
 // https://developer.garmin.com/fit/ (Profile: exercise_category and the exercise names of each category)
 const IDS = [

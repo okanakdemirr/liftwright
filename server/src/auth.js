@@ -128,7 +128,7 @@ export function createAuth(db, resourceUrl) {
 
   // Sets a new password with a one-time link from `cli.js reset-link`, so a forgotten one is no dead end
   const resetUser = (token) => linkUser(db, 'reset', token);
-  const expired = (res) => sendHtml(res.status(400), '<main><h1>FitCoach</h1><p>This link has expired or was already used. / Bu linkin süresi dolmuş ya da kullanılmış.</p></main>');
+  const expired = (res) => sendHtml(res.status(400), '<main><h1>Liftwright</h1><p>This link has expired or was already used. / Bu linkin süresi dolmuş ya da kullanılmış.</p></main>');
   router.get('/reset', limit(20), (req, res) => {
     const user = resetUser(req.query.token);
     if (!user) return expired(res);
@@ -150,10 +150,10 @@ export function createAuth(db, resourceUrl) {
       } else db.prepare("DELETE FROM oauth_tokens WHERE user_id = ? AND kind = 'reset'").run(user.id);
       db.exec('COMMIT');
     } catch (e) { db.exec('ROLLBACK'); throw e; }
-    sendHtml(res, '<main><h1>FitCoach</h1><p role="status">Your new password is set. You can close this page. / Yeni şifren kaydedildi, bu sayfayı kapatabilirsin.</p></main>');
+    sendHtml(res, '<main><h1>Liftwright</h1><p role="status">Your new password is set. You can close this page. / Yeni şifren kaydedildi, bu sayfayı kapatabilirsin.</p></main>');
   });
 
-  // The FitCoach app signs in with a password and keeps one long-lived token per device. The app on a watch
+  // The Liftwright app signs in with a password and keeps one long-lived token per device. The app on a watch
   // gets its own kind, which only opens the plans (watch.js).
   const APP_TTL = 365 * 24 * 60 * 60;
   router.post('/api/login',
@@ -192,7 +192,7 @@ export function sendHtml(res, body, { formTarget = '', lang = 'tr' } = {}) {
   res.set({
     'Cache-Control': 'no-store', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer',
     'Content-Security-Policy': `default-src 'none'; style-src 'unsafe-inline'; form-action 'self' ${formTarget}; frame-ancestors 'none'; base-uri 'none'`
-  }).type('html').send(`<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FitCoach</title><style>
+  }).type('html').send(`<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Liftwright</title><style>
 :root{color-scheme:light dark}body{font:16px system-ui;display:grid;place-items:center;min-height:90vh;margin:0;padding:16px}
 form,main{width:100%;max-width:340px;display:grid;gap:14px}h1{margin:0;font-size:24px}p{margin:0;opacity:.8}
 label{display:grid;gap:6px;font-size:14px}input,button{font:inherit;padding:12px;border-radius:10px;border:1px solid #8886}
@@ -204,7 +204,7 @@ ${body}</body></html>`);
 
 function sendPage(res, id, redirectUri, failed = false) {
   const target = new URL(redirectUri);
-  sendHtml(res, `<form method="post" action="/login"><h1>FitCoach</h1>
+  sendHtml(res, `<form method="post" action="/login"><h1>Liftwright</h1>
 <p><b>${target.hostname}</b> antrenmanlarını görmek ve düzenlemek istiyor.<br><small>wants to view and edit your workouts.</small></p>
 ${failed ? '<p class="err" role="alert">Kullanıcı adı veya şifre yanlış. / Wrong username or password.</p>' : ''}
 <input type="hidden" name="request" value="${id}">

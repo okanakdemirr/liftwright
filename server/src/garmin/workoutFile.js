@@ -1,4 +1,4 @@
-// Writes a FIT workout file, which the FitCoach app on the watch hands to the watch's own strength activity.
+// Writes a FIT workout file, which the Liftwright app on the watch hands to the watch's own strength activity.
 // https://developer.garmin.com/fit/file-types/workout/
 const FIT_EPOCH = 631065600;
 const TYPES = { enum: [0x00, 1, 0xff], u16: [0x84, 2, 0xffff], u32: [0x86, 4, 0xffffffff], u32z: [0x8c, 4, 0] };

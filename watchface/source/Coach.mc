@@ -5,7 +5,7 @@ import Toybox.Time;
 import Toybox.Time.Gregorian;
 import Toybox.WatchUi;
 
-// The next workout and the weekly goal, as published by the FitCoach app on this watch:
+// The next workout and the weekly goal, as published by the Liftwright app on this watch:
 // "done/goal", the Monday it counts from, then "date name" for each workout to come, one per line
 class Coach {
     var plan as String or Null = null;
@@ -21,12 +21,12 @@ class Coach {
         find();
     }
 
-    // FitCoach may be installed after this face
+    // Liftwright may be installed after this face
     function find() as Void {
         if (_id != null) { return; }
         var all = Complications.getComplications();
         for (var c = all.next(); c != null; c = all.next()) {
-            if (c.getType() == Complications.COMPLICATION_TYPE_INVALID && "FitCoach plan".equals(c.longLabel)) {
+            if (c.getType() == Complications.COMPLICATION_TYPE_INVALID && "Liftwright plan".equals(c.longLabel)) {
                 _id = c.complicationId;
                 Complications.subscribeToUpdates(c.complicationId);
                 onChange(c.complicationId);

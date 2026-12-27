@@ -11,7 +11,7 @@ const GREY = 0xAAB2A6;
 
 // The first screen: loading, the code that links the watch, or what went wrong. The plans open on top of it.
 class MainView extends WatchUi.View {
-    private var _title as String = "FitCoach";
+    private var _title as String = "Liftwright";
     private var _hint as String = "Loading...";
     private var _key as String or Null = null; // proves that this watch asked for the code
     private var _busy as Boolean = false;
@@ -42,7 +42,7 @@ class MainView extends WatchUi.View {
     function load() as Void {
         if (_busy || _key != null) { return; }
         _busy = true;
-        show("FitCoach", "Loading...");
+        show("Liftwright", "Loading...");
         if (Server.token() == null) { Server.post("/pair", null, method(:onCode)); } else { Server.plans(method(:onPlans)); }
     }
 
@@ -50,10 +50,10 @@ class MainView extends WatchUi.View {
 
     function onCode(code as Number, data as Dictionary or String or PersistedContent.Iterator or Null) as Void {
         _busy = false;
-        if (code != 200 || !(data instanceof Dictionary)) { show("FitCoach", Server.problem(code) + ". Tap to retry"); return; }
+        if (code != 200 || !(data instanceof Dictionary)) { show("Liftwright", Server.problem(code) + ". Tap to retry"); return; }
         var digits = data["code"] as String;
         _key = data["key"] as String;
-        show(digits.substring(0, 3) + " " + digits.substring(3, 6), "Enter this code in FitCoach: Settings, Watch app");
+        show(digits.substring(0, 3) + " " + digits.substring(3, 6), "Enter this code in Liftwright: Settings, Watch app");
         _timer.start(method(:ask), 5000, true);
     }
 
@@ -79,12 +79,12 @@ class MainView extends WatchUi.View {
     function onPlans(code as Number, data as Dictionary or String or PersistedContent.Iterator or Null) as Void {
         _busy = false;
         Face.publish(code, data);
-        if (code == 401) { // unlinked in FitCoach
+        if (code == 401) { // unlinked in Liftwright
             Server.setToken(null);
             load();
             return;
         }
-        var menu = new WatchUi.Menu2({ :title => "FitCoach" });
+        var menu = new WatchUi.Menu2({ :title => "Liftwright" });
         var count = 0;
         if (code == 200 && data instanceof Dictionary) {
             var plans = data["plans"] as Array<Dictionary>;
@@ -95,7 +95,7 @@ class MainView extends WatchUi.View {
                 menu.addItem(new WatchUi.MenuItem(plan["name"] as String, plan["when"] as String, plan["id"] as String, null));
             }
             forgetExcept(names);
-            if (count == 0) { show("No plans yet", "Create one in FitCoach. Tap to retry"); return; }
+            if (count == 0) { show("No plans yet", "Create one in Liftwright. Tap to retry"); return; }
         } else {
             // Without the phone, the plans that were opened before are still here
             var saved = PersistedContent.getAppWorkouts();
@@ -103,7 +103,7 @@ class MainView extends WatchUi.View {
                 menu.addItem(new WatchUi.MenuItem((w as PersistedContent.Workout).getName(), "Saved on watch", w as PersistedContent.Workout, null));
                 count++;
             }
-            if (count == 0) { show("FitCoach", Server.problem(code) + ". Tap to retry"); return; }
+            if (count == 0) { show("Liftwright", Server.problem(code) + ". Tap to retry"); return; }
         }
         _listed = true;
         WatchUi.pushView(menu, new PlansDelegate(), WatchUi.SLIDE_LEFT);

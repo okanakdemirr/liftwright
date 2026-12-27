@@ -17,6 +17,6 @@ COPY --from=build /app/server/dist ./dist
 COPY server/docker-entrypoint.sh /usr/local/bin/coach
 VOLUME /data
 EXPOSE 8095
-HEALTHCHECK --start-period=20s --interval=60s CMD ["node", "-e", "fetch('http://127.0.0.1:'+process.env.PORT+'/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+HEALTHCHECK --start-period=20s --start-interval=1s --interval=60s CMD ["node", "-e", "fetch('http://127.0.0.1:'+process.env.PORT+'/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
 ENTRYPOINT ["coach"]
 CMD ["start"]

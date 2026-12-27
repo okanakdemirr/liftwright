@@ -7,12 +7,12 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="FitCoach" />
-  <meta name="description" content="FitCoach - Your personal fitness coach with timers, workout logging, and progress tracking" />
+  <meta name="apple-mobile-web-app-title" content="Liftwright" />
+  <meta name="description" content="Liftwright - Your personal fitness coach with timers, workout logging, and progress tracking" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <title>FitCoach</title>
+  <title>Liftwright</title>
   <script>
     // Apply the saved theme before first paint to avoid a dark/light flash
     (function () {
@@ -131,7 +131,7 @@
       });
 
       if (justUpdated) {
-        text.textContent = 'FitCoach is up to date';
+        text.textContent = 'Liftwright is up to date';
         splash.classList.add('done');
         minimum = UPDATED_MS;
         finishCheck();
@@ -145,7 +145,7 @@
         }).then(function (worker) {
           if (!worker || checked) { finishCheck(); return; }
           clearTimeout(limit);
-          text.textContent = 'Updating FitCoach…';
+          text.textContent = 'Updating Liftwright…';
           setTimeout(finishCheck, INSTALL_MS);
           worker.addEventListener('statechange', function () {
             if (worker.state === 'redundant') finishCheck(); // the download failed: the current version still works
@@ -188,7 +188,7 @@
   <noscript>
     <div style="text-align:center;padding:40px 20px;color:#a8adb9">
       <p style="font-size:18px;font-weight:700;margin-bottom:8px">JavaScript Required</p>
-      <p style="font-size:14px">Please enable JavaScript to use FitCoach.</p>
+      <p style="font-size:14px">Please enable JavaScript to use Liftwright.</p>
     </div>
   </noscript>
   <script type="module" src="/src/main.js"></script>
