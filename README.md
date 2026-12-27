@@ -25,7 +25,7 @@ The app also works on its own: offline, without a server, with your data on your
 flowchart TB
   Chat["ChatGPT and Claude"] <-->|"MCP, OAuth"| Server
   App["Phone app<br>offline-first PWA"] <-->|"two-way sync"| Server["Your server<br>Node.js, SQLite"]
-  Server -->|"rest and meal notifications"| App
+  Server -->|"rest, workout and meal reminders"| App
   Server -->|"plans"| Watch["Garmin watch app"]
   Watch -->|"recorded workout"| Garmin["Garmin Connect"]
   Garmin -->|"activities, sleep, heart rate"| Server
@@ -51,7 +51,7 @@ flowchart TB
 With the server:
 
 - **Sync** between devices
-- **Notifications** when a rest ends, and for reminders such as meals
+- **Notifications** when a rest ends, on the morning of a workout day, and for reminders such as meals
 - **ChatGPT and Claude** can start workouts, log sets, edit and schedule plans, and read your history
 - **Garmin watch (optional):** sleep, heart rate, HRV and recovery, and workouts recorded on the watch
 
@@ -67,18 +67,18 @@ npm run dev       # dev server with hot reload
 npm run build     # production build in dist/
 ```
 
-Pull requests run the tests. Pushing to `main` runs them again and, when they pass, publishes the app to GitHub Pages.
+Pull requests run the tests. Pushing to `main` runs them again and, when they pass, publishes the app to GitHub Pages. A version tag publishes the server's Docker image. To run your own changes in Docker, `docker build -t liftwright .` and start with `IMAGE=liftwright docker compose up -d`.
 
 ## Server (optional)
 
 You need [Docker](https://docs.docker.com/get-docker/) and an HTTPS address that ChatGPT, Claude and your phone can reach.
 
 ```bash
-git clone https://github.com/okanakdemirr/liftwright.git
-cd liftwright
-mkdir data
-cp settings.conf.example settings.conf          # then set PUBLIC_URL and TIMEZONE in it
-docker compose up -d --build --wait
+mkdir -p liftwright/data && cd liftwright
+curl -fLO https://github.com/okanakdemirr/liftwright/releases/latest/download/compose.yaml
+curl -fL -o settings.conf https://github.com/okanakdemirr/liftwright/releases/latest/download/settings.conf.example
+# now set PUBLIC_URL and TIMEZONE in settings.conf
+docker compose up -d --wait
 docker compose exec coach coach add-user <username>    # prints the password once
 ```
 
@@ -89,7 +89,7 @@ The server listens on `127.0.0.1:8095`, so point your HTTPS proxy or tunnel ther
 - **App:** open [the app](https://okanakdemirr.github.io/liftwright/), then sign in under Settings with your server's address.
 - **ChatGPT or Claude:** add `https://your-server.example/mcp` as a custom connector and sign in.
 - **New password:** `docker compose exec coach coach reset-link` prints a link that works once, for 15 minutes.
-- **Update:** `git pull && docker compose up -d --build --wait`. Everything worth keeping is in `data/`: the database, the keys and 30 daily backups. Keep a copy of that folder somewhere else too.
+- **Update:** `docker compose pull && docker compose up -d --wait`. Everything worth keeping is in `data/`: the database, the keys and 30 daily backups. Keep a copy of that folder somewhere else too.
 
 <details>
 <summary>Without Docker</summary>
@@ -97,6 +97,8 @@ The server listens on `127.0.0.1:8095`, so point your HTTPS proxy or tunnel ther
 With Node.js 24 or newer:
 
 ```bash
+git clone https://github.com/okanakdemirr/liftwright.git
+cd liftwright
 cp settings.conf.example settings.conf    # then set PUBLIC_URL and TIMEZONE in it
 cd server
 npm ci
